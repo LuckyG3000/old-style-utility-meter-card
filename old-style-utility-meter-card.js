@@ -2,7 +2,7 @@
 *                                                            *
 *                Old Style Utility Meter Card                *
 *                       by LuckyG3000                        *
-*                           v1.4.0                           *
+*                           v1.4.1                           *
 * https://github.com/LuckyG3000/old-style-utility-meter-card *
 *           GNU GENERAL PUBLIC LICENSE version 3.0           *
 *                                                            *
@@ -681,14 +681,15 @@ class OldStyleUtilityMeterCard extends HTMLElement {
 					
 					l_str = l_str.padStart(digits_left, '0');	//add leading zeros
 					l_str = l_str.slice(-digits_left);		// cut the beginning of the string if it's longer than required number of digits
-					if (digits_right > 0) {
-						r_str = r_str.padEnd(digits_right, '0');
-					}
 					
 					if (r_str.length > digits_right) {	//do rounding
 					  r_str = String(Math.round(parseInt(r_str) / Math.pow(10, r_str.length - digits_right)));
 					}
 					
+					if (digits_right > 0) {
+						r_str = r_str.padEnd(digits_right, '0');
+					}
+										
 					var cntr_str = l_str + r_str;
 
 					var dig_val;
