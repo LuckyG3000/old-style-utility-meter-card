@@ -682,12 +682,15 @@ class OldStyleUtilityMeterCard extends HTMLElement {
 					l_str = l_str.padStart(digits_left, '0');	//add leading zeros
 					l_str = l_str.slice(-digits_left);		// cut the beginning of the string if it's longer than required number of digits
 					
-					if (r_str.length > digits_right) {	//do rounding
-					  r_str = String(Math.round(parseInt(r_str) / Math.pow(10, r_str.length - digits_right)));
-					}
-					
-					if (digits_right > 0) {
+					if (r_str.length > digits_right) {	//do rounding with carry into integer part
+						var factor = Math.pow(10, digits_right);
+						var rounded_frac = Math.round(parseInt(r_str, 10) / Math.pow(10, r_str.length - digits_right));
+						l_str = String(Number(l_str) + Math.floor(rounded_frac / factor)).padStart(digits_left, '0');
+						r_str = digits_right > 0 ? String(rounded_frac % factor).padStart(digits_right, '0') : '';
+					} else if (digits_right > 0) {
 						r_str = r_str.padEnd(digits_right, '0');
+					} else {
+						r_str = '';
 					}
 										
 					var cntr_str = l_str + r_str;
